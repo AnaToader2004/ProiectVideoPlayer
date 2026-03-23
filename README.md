@@ -40,21 +40,46 @@ Tests can send requests to trigger specific video scenarios and can check the sy
 Additionally, the application prevents multiple videos from running at the same time, ensuring stable and predictable behavior during testing.
 
 ---
+## Run Instructions and Notes
 
-## Limitations
+### How to Run the Prototype
 
-- The application depends on VLC being installed on the system  
-- Paths to VLC and video files are hardcoded  
-- No graphical user interface (UI) is provided  
-- No support for sequential playback of multiple videos  
-- Error handling is limited  
+The application can be run using IntelliJ or Maven.
+
+Steps:
+1. Open the project in IntelliJ  
+2. Run the application (`VideoPlayerApplication`)  
+3. Access in browser:
+   - `http://localhost:8080/play?video=test.mp4` to start a video  
+   - `http://localhost:8080/status` to check the system state  
 
 ---
 
-## Future Improvements
+### Dependencies
+
+The following are required to run the application:
+
+- Java 17 or higher  
+- Maven  
+- VLC Media Player installed on the system  
+
+---
+
+### Assumptions and Limitations
+
+- VLC must be installed locally and its path is configured manually in the code  
+- Video files must exist in the `videos` folder  
+- The application does not provide a graphical user interface (API only)  
+- No support for sequential playback of multiple videos  
+- Error handling is basic  
+
+---
+
+### Future Improvements
 
 - Add a `/stop` endpoint to manually stop playback  
 - Support sequential playback of multiple videos  
-- Make file paths configurable instead of hardcoded  
-- Improve error handling and logging
+- Replace hardcoded paths with configurable settings  
+- Improve logging and error handling  
+- Optionally add a UI for manual testing  
   
